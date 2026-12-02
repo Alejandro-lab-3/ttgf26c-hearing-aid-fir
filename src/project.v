@@ -32,7 +32,7 @@ module tt_um_hearing_aid_fir (
     reg  signed [11:0] selected_y;
 
     // 1. Filtro Pasa-Bajas: (x0 + 2*x1 + 2*x2 + x3) >>> 3
-    assign fir_lowpass = (x0 + (x1 <<< 1) + (x2 <<< 1) + x3) >>> 3;
+    assign fir_lowpass = {3'b0,(x0 + (x1 <<< 1) + (x2 <<< 1) + x3) >>> 3};
 
     // 2. Filtro Pasa-Banda Vocal: (x0 + x1 - x2 - x3) >>> 2
     assign fir_bandpass = (x0 + x1 - x2 - x3) >>> 2;
