@@ -4,7 +4,7 @@ This project implements a **4-Tap Multiplierless Finite Impulse Response (FIR) D
 
 Audio samples enter via `ui_in[7:0]` in 8-bit offset-binary format (centered at `128` for silence). Internally, the design subtracts the DC offset to operate in 9-bit signed two's complement arithmetic and shifts samples through a 4-stage synchronous delay line (`x0` to `x3`). To fit within a single Tiny Tapeout tile without dedicated hardware multipliers, all filter coefficients use power-of-two shift-and-add operations:
 
-* **Mode `00` (Bypass):** $y[n] = x[n]$ — Direct pass-through for baseline calibration.
+* **Mode `00` (Bypass):** $y[n] = x[n]$ — Direct pass-through for  baseline calibration.
 * **Mode `01` (Low-Pass Smoothing):** $y[n] = (x[n] + 2x[n-1] + 2x[n-2] + x[n-3]) \gg 3$ — Attenuates high-frequency hiss and sibilance.
 * **Mode `10` (Vocal Band-Pass):** $y[n] = (x[n] + x[n-1] - x[n-2] - x[n-3]) \gg 2$ — Rejects DC drift and low-frequency environmental rumble while preserving human speech frequencies.
 * **Mode `11` (Protection Attenuator):** $y[n] = x[n] \gg 1$ — Applies a $-6\text{ dB}$ gain reduction for loud environments.
