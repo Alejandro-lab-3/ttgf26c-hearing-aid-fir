@@ -32,22 +32,22 @@ module tt_um_hearing_aid_fir (
     reg  signed [11:0] selected_y;
 
     // 1. Filtro Pasa-Bajas: (x0 + 2*x1 + 2*x2 + x3) >>> 3
-    assign fir_lowpass = {3'b0,(x0 + (x1 <<< 1) + (x2 <<< 1) + x3) >>> 3};
+    assign fir_lowpass = {3'b000,(x0 + (x1 <<< 1) + (x2 <<< 1) + x3) >>> 3};
 
     // 2. Filtro Pasa-Banda Vocal: (x0 + x1 - x2 - x3) >>> 2
-    assign fir_bandpass = (x0 + x1 - x2 - x3) >>> 2;
+    assign fir_bandpass = {3'b000,(x0 + x1 - x2 - x3) >>> 2};
 
     // 3. Atenuador de protección (-6 dB): x0 >>> 1
-    assign fir_attenuate = x0 >>> 1;
+    assign fir_attenuate = {3'b000,x0 >>> 1};
 
     // Selección del perfil auditivo según uio_in[1:0]
     always @(*) begin
         case (uio_in[1:0])
-            2'b00:   selected_y = x0;            // Modo Bypass
+            2'b00:   selected_y = {3'b000,x0};            // Modo Bypass
             2'b01:   selected_y = fir_lowpass;   // Modo Suavizado (Pasa-bajas)
             2'b10:   selected_y = fir_bandpass;  // Modo Voz (Pasa-banda)
             2'b11:   selected_y = fir_attenuate; // Modo Protección (-6 dB)
-            default: selected_y = x0;
+            default: selected_y = {3'b000,x0};
         endcase
     end
 
